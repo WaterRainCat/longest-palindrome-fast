@@ -12,9 +12,13 @@ count, an empty line answers 0.
 
 Manacher's algorithm over the raw input bytes — O(n) per line, no sentinel
 characters (the input may itself contain `^`, `#`, `$`), one reusable
-`Int32Array` radius buffer, and a single joined output write. Odd and even
+`Int32Array` radius buffer, and a single output write. Odd and even
 radii are computed in two passes directly on the file buffer, so lines are
-never materialised as strings.
+never materialised as strings. Tiny lines (0–3 chars) are answered
+directly, centres past the middle that can no longer beat the best length
+found are pruned (and the even pass is skipped when no even length can
+win), and answers are written as digits into one preallocated byte buffer
+instead of a string per line.
 
 ## Run it
 
